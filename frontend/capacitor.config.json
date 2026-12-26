@@ -1,0 +1,10 @@
+{
+  "appId": "com.ksb.management",
+  "appName": "Kigali Specialist Barista",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

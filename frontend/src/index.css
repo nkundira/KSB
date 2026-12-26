@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --ksb-navy: 43 26 18;
+    --ksb-navy2: 74 47 32;
+    --ksb-accent: 139 90 43;
+    --ksb-accent2: 163 108 54;
+    --ksb-gold: 212 166 72;
+    --ksb-ink: 36 24 16;
+    --ksb-muted: 122 100 84;
+    --ksb-line: 232 222 212;
+    --ksb-surface: 247 242 235;
+    --ksb-card: 255 252 248;
+    --ksb-input: 255 253 250;
+    --ksb-soft: 243 235 226;
+    --ksb-faint: 160 140 124;
+    --ksb-subtle: 208 192 177;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --ksb-navy: 26 16 11;
+    --ksb-navy2: 48 30 20;
+    --ksb-accent: 196 138 85;
+    --ksb-accent2: 176 120 70;
+    --ksb-gold: 222 178 96;
+    --ksb-ink: 244 236 226;
+    --ksb-muted: 173 152 134;
+    --ksb-line: 58 42 32;
+    --ksb-surface: 18 12 9;
+    --ksb-card: 32 22 16;
+    --ksb-input: 25 17 12;
+    --ksb-soft: 45 31 22;
+    --ksb-faint: 143 122 105;
+    --ksb-subtle: 92 72 58;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ksb-surface text-ksb-ink font-sans antialiased;
+    margin: 0;
+    min-width: 320px;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-ksb-ink font-semibold tracking-tight;
+  }
+
+  ::selection {
+    background: rgba(139, 90, 43, 0.2);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ksb-accent));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ksb-card {
+    @apply bg-ksb-card rounded-2xl border border-ksb-line shadow-card;
+  }
+
+  .dark .ksb-card {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  .ksb-label {
+    @apply block text-[13px] font-medium text-ksb-muted mb-1.5;
+  }
+
+  .ksb-input,
+  .ksb-select,
+  .ksb-textarea {
+    @apply w-full rounded-lg border border-ksb-line bg-ksb-input px-3.5 py-2.5 text-sm text-ksb-ink
+           placeholder:text-ksb-faint transition duration-150
+           hover:border-ksb-subtle focus:border-ksb-accent focus:outline-none focus:shadow-focus;
+  }
+
+  .ksb-input:disabled,
+  .ksb-select:disabled {
+    @apply bg-ksb-soft text-ksb-faint cursor-not-allowed;
+  }
+
+  .ksb-select {
+    @apply appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+
+  .dark .ksb-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .ksb-textarea {
+    @apply min-h-[200px] resize-y leading-relaxed;
+  }
+
+  .ksb-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold
+           transition duration-150 active:translate-y-px disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  .ksb-btn-primary {
+    @apply ksb-btn bg-ksb-accent text-white hover:bg-ksb-accent2 shadow-sm;
+  }
+
+  .dark .ksb-btn-primary {
+    @apply bg-[#8b5a2b] hover:bg-[#a36c36];
+  }
+
+  .ksb-btn-navy {
+    @apply ksb-btn bg-ksb-navy text-white hover:bg-ksb-navy2 shadow-sm;
+  }
+
+  .ksb-btn-outline {
+    @apply ksb-btn border border-ksb-line bg-ksb-card text-ksb-ink hover:border-ksb-subtle hover:bg-ksb-soft;
+  }
+
+  .ksb-btn-ghost {
+    @apply ksb-btn text-ksb-muted hover:bg-ksb-soft hover:text-ksb-ink;
+  }
+
+  .ksb-btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .ksb-table {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .ksb-table thead {
+    @apply bg-ksb-soft text-[11px] font-semibold uppercase tracking-wider text-ksb-muted;
+  }
+
+  .ksb-table th {
+    @apply px-5 py-3 text-left font-semibold whitespace-nowrap;
+  }
+
+  .ksb-table td {
+    @apply px-5 py-3.5 align-middle text-ksb-ink;
+  }
+
+  .ksb-table tbody tr {
+    @apply border-t border-ksb-line transition-colors hover:bg-ksb-soft/70;
+  }
+
+  .ksb-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium capitalize;
+  }
+
+  .ksb-badge-green { @apply ksb-badge bg-emerald-50 text-emerald-700; }
+  .ksb-badge-amber { @apply ksb-badge bg-amber-50 text-amber-700; }
+  .ksb-badge-blue  { @apply ksb-badge bg-[#efe3d6] text-[#6b4423]; }
+  .ksb-badge-slate { @apply ksb-badge bg-stone-100 text-stone-600; }
+  .ksb-badge-rose  { @apply ksb-badge bg-rose-50 text-rose-700; }
+
+  .dark .ksb-badge-green { @apply bg-emerald-500/15 text-emerald-300; }
+  .dark .ksb-badge-amber { @apply bg-amber-500/15 text-amber-300; }
+  .dark .ksb-badge-blue  { @apply bg-[#c48a55]/20 text-[#e6bd93]; }
+  .dark .ksb-badge-slate { @apply bg-stone-500/20 text-stone-300; }
+  .dark .ksb-badge-rose  { @apply bg-rose-500/15 text-rose-300; }
+
+  .ksb-money {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .ksb-brand-panel {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(163, 108, 54, 0.42), transparent 42%),
+      radial-gradient(circle at 85% 82%, rgba(212, 166, 72, 0.24), transparent 38%),
+      linear-gradient(150deg, #24150e 0%, #4a2f20 55%, #24150e 100%);
+  }
+
+  .ksb-brand-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+  }
+}
+
+@layer utilities {
+  .ksb-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .ksb-scroll::-webkit-scrollbar-thumb {
+    background: rgb(var(--ksb-subtle));
+    border-radius: 999px;
+  }
+  .ksb-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}

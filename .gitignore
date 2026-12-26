@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+KSB-app.apk
+backend/uploads/*
+!backend/uploads/**/.gitkeep
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
+.DS_Store

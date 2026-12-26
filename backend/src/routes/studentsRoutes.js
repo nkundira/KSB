@@ -1,0 +1,13 @@
+const express = require('express');
+const { auth, requireRole } = require('../middleware/auth');
+const { list, getOne, create, update, uploadPhoto, remove } = require('../controllers/studentsController');
+const { uploader } = require('../middleware/upload');
+const photoUpload = uploader('students');
+const router = express.Router();
+router.get('/', auth, list);
+router.get('/:id', auth, getOne);
+router.post('/', auth, requireRole('director','administrator'), create);
+router.put('/:id', auth, requireRole('director','administrator'), update);
+router.post('/:id/photo', auth, requireRole('director','administrator'), photoUpload.single('photo'), uploadPhoto);
+router.delete('/:id', auth, requireRole('director','administrator'), remove);
+module.exports = router;
