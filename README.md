@@ -70,3 +70,4 @@ Copy `frontend/android/app/build/outputs/apk/debug/app-debug.apk` to install on 
 - `npm run lint`
 - `npm run build`
 - `npm run cap:sync`
+# KSB
