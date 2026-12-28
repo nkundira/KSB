@@ -70,4 +70,9 @@ Copy `frontend/android/app/build/outputs/apk/debug/app-debug.apk` to install on 
 - `npm run lint`
 - `npm run build`
 - `npm run cap:sync`
-# KSB
+
+## Deploy the backend on Render
+1. Provision an external MySQL database (for example Aiven for MySQL free tier, TiDB Serverless, or any hosted MySQL provider). Render's free plan does not include a MySQL database service.
+2. In your Render Web Service: **Settings → Build & Deploy**, set Root Directory to `backend`, Build Command `npm install`, Start Command `npm start` (Health Check Path `/api/health`).
+3. In **Environment**, add: `NODE_ENV=production`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL` (`true` for hosted MySQL requiring TLS, otherwise `false`), `DB_SKIP_CREATE=true` if the DB user cannot run `CREATE DATABASE`, `JWT_SECRET` (long random string), `CLIENT_ORIGIN` (comma-separated frontend origins), and `PORT` (Render sets this automatically).
+4. Deploy. `npm start` waits for the DB, runs non-destructive migrations/seed, then binds to `0.0.0.0:${PORT}`.

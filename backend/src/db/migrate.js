@@ -2,23 +2,19 @@ require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
+const { dbConfig, isManagedDb } = require('../config/dbConfig');
 
 async function run() {
-  const dbName = process.env.DB_NAME || process.env.MYSQLDATABASE || 'ksb_db';
-  const managed = Boolean(process.env.MYSQLDATABASE) || process.env.DB_MANAGED === 'true';
+  const { database, ...serverConfig } = dbConfig;
   const conn = await mysql.createConnection({
-    host: process.env.DB_HOST || process.env.MYSQLHOST || '127.0.0.1',
-    port: Number(process.env.DB_PORT || process.env.MYSQLPORT || 3306),
-    user: process.env.DB_USER || process.env.MYSQLUSER || 'root',
-    password: process.env.DB_PASSWORD ?? process.env.MYSQLPASSWORD ?? '',
-    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
+    ...serverConfig,
     multipleStatements: true,
   });
 
-  if (!managed) {
-    await conn.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`);
+  if (!isManagedDb) {
+    await conn.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`);
   }
-  await conn.query(`USE \`${dbName}\`;`);
+  await conn.query(`USE \`${database}\`;`);
 
   const sql = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
   await conn.query(sql);
@@ -31,12 +27,12 @@ async function run() {
   for (const [table, column, definition] of columns) {
     const [found] = await conn.query(
       'SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?',
-      [dbName, table, column]
+      [database, table, column]
     );
     if (!found.length) await conn.query(`ALTER TABLE \`${table}\` ADD COLUMN \`${column}\` ${definition}`);
   }
 
-  console.log('Migration complete for database:', dbName);
+  console.log('Migration complete for database:', database);
   await conn.end();
 }
 

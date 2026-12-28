@@ -45,7 +45,7 @@ app.use((err, req, res, next) => {
 
 const port = Number(process.env.PORT || 4000);
 if (require.main === module || process.env.START_SERVER === 'true') {
-  app.listen(port, () => {
+  app.listen(port, '0.0.0.0', () => {
     console.log(`KSB API listening on ${port}`);
     if (process.env.NODE_ENV !== 'production') {
       if (process.env.SIGNUP_KEY) console.log(`Sign-up code: ${process.env.SIGNUP_KEY}`);
